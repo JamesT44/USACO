@@ -6,8 +6,8 @@ TASK: nocows
 
 import sys
 
-sys.stdin = open('nocows.in', 'r')
-sys.stdout = open('nocows.out', 'w')
+# sys.stdin = open('nocows.in', 'r')
+# sys.stdout = open('nocows.out', 'w')
 
 n, k = map(int, input().split())
 dp = [[0 for j in range(k + 1)] for i in range(n + 1)]

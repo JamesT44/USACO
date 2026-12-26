@@ -7,17 +7,15 @@ TASK: ditch
 import sys
 from collections import deque, defaultdict
 from math import inf
-import networkx as nx
 
 sys.stdin = open('ditch.in', 'r')
-# sys.stdout = open('ditch.out', 'w')
+sys.stdout = open('ditch.out', 'w')
 
 n, m = map(int, input().split())
-"""
-capacity = defaultdict(lambda : defaultdict(int))
+capacity = defaultdict(lambda: defaultdict(int))
 for _ in range(n):
     s, e, c = map(int, input().split())
-    capacity[s][e] = c
+    capacity[s][e] += c
 
 res = 0
 while True:
@@ -42,11 +40,3 @@ while True:
         capacity[v][u] += r
 
 print(res)
-"""
-
-g = nx.Graph()
-for _ in range(n):
-    u, v, d = map(int, input().split())
-    g.add_edge(u - 1, v - 1, capacity=d)
-    print(g)
-print(nx.algorithms.flow.maximum_flow(g, 0, 49))
